@@ -1,5 +1,5 @@
 -- ==========================================
--- BookMyShow Sample Seed Data (Strictly Schema-Compliant)
+-- BookMyShow Sample Seed Data 
 -- ==========================================
 
 USE BookMyShow;
