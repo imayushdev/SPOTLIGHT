@@ -5,13 +5,13 @@ services:
     restart: always
     environment:
       MYSQL_DATABASE: BookMyShow
-      MYSQL_ROOT_PASSWORD: "Rajesh Macbook"
+      MYSQL_ROOT_PASSWORD: "YOUR_DB_PASSWORD"
     ports:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pRajesh Macbook"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pYOUR_DB_PASSWORD"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -28,7 +28,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/BookMyShow?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
       SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: "Rajesh Macbook"
+      SPRING_DATASOURCE_PASSWORD: "YOUR_DB_PASSWORD"
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_SHOW_SQL: "true"
 
