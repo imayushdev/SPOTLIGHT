@@ -1,0 +1,36 @@
+services:
+  mysql-db:
+    image: mysql:latest
+    container_name: bookmyshow-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: BookMyShow
+      MYSQL_ROOT_PASSWORD: "Rajesh Macbook"
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pRajesh Macbook"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  bookmyshow-app:
+    image: imayushdev/bookmyshow:1.0
+    container_name: bookmyshow-backend
+    restart: always
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/BookMyShow?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: "Rajesh Macbook"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "true"
+
+volumes:
+  mysql_data:
